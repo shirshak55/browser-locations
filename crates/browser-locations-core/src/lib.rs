@@ -779,7 +779,7 @@ const CHROME_STABLE_WINDOWS: [Candidate; 3] = [
         "{LOCALAPPDATA}\\Google\\Chrome\\Application\\chrome.exe",
     ),
 ];
-const CHROME_STABLE_LINUX: [Candidate; 6] = [
+const CHROME_STABLE_LINUX: [Candidate; 7] = [
     candidate(CandidateKind::KnownLocation, "/usr/bin/google-chrome"),
     candidate(
         CandidateKind::KnownLocation,
@@ -795,6 +795,7 @@ const CHROME_STABLE_LINUX: [Candidate; 6] = [
         "/var/lib/flatpak/exports/bin/com.google.Chrome",
     ),
     candidate(CandidateKind::PathLookup, "google-chrome"),
+    candidate(CandidateKind::DesktopEntry, "google-chrome"),
 ];
 const CHROME_BETA_MACOS: [Candidate; 1] = [candidate(
     CandidateKind::KnownLocation,
@@ -886,7 +887,7 @@ const CHROMIUM_STABLE_WINDOWS: [Candidate; 3] = [
         "{PROGRAMFILES_X86}\\Chromium\\Application\\chrome.exe",
     ),
 ];
-const CHROMIUM_STABLE_LINUX: [Candidate; 6] = [
+const CHROMIUM_STABLE_LINUX: [Candidate; 8] = [
     candidate(CandidateKind::KnownLocation, "/usr/bin/chromium"),
     candidate(CandidateKind::KnownLocation, "/usr/bin/chromium-browser"),
     candidate(CandidateKind::Snap, "/snap/bin/chromium"),
@@ -899,6 +900,8 @@ const CHROMIUM_STABLE_LINUX: [Candidate; 6] = [
         "/var/lib/flatpak/exports/bin/org.chromium.Chromium",
     ),
     candidate(CandidateKind::PathLookup, "chromium"),
+    candidate(CandidateKind::DesktopEntry, "chromium"),
+    candidate(CandidateKind::DesktopEntry, "chromium-browser"),
 ];
 const CHROMIUM_CHANNELS: [ChannelDefinition; 1] = [channel(
     ReleaseChannel::Default,
@@ -925,7 +928,7 @@ const EDGE_STABLE_WINDOWS: [Candidate; 3] = [
         "{PROGRAMFILES_X86}\\Microsoft\\Edge\\Application\\msedge.exe",
     ),
 ];
-const EDGE_STABLE_LINUX: [Candidate; 5] = [
+const EDGE_STABLE_LINUX: [Candidate; 6] = [
     candidate(CandidateKind::KnownLocation, "/usr/bin/microsoft-edge"),
     candidate(
         CandidateKind::KnownLocation,
@@ -940,6 +943,7 @@ const EDGE_STABLE_LINUX: [Candidate; 5] = [
         "/var/lib/flatpak/exports/bin/com.microsoft.Edge",
     ),
     candidate(CandidateKind::PathLookup, "microsoft-edge-stable"),
+    candidate(CandidateKind::DesktopEntry, "microsoft-edge"),
 ];
 const EDGE_BETA_MACOS: [Candidate; 1] = [candidate(
     CandidateKind::KnownLocation,
@@ -1038,7 +1042,7 @@ const FIREFOX_STABLE_WINDOWS: [Candidate; 3] = [
         "{LOCALAPPDATA}\\Mozilla Firefox\\firefox.exe",
     ),
 ];
-const FIREFOX_STABLE_LINUX: [Candidate; 5] = [
+const FIREFOX_STABLE_LINUX: [Candidate; 6] = [
     candidate(CandidateKind::KnownLocation, "/usr/bin/firefox"),
     candidate(CandidateKind::Snap, "/snap/bin/firefox"),
     candidate(
@@ -1050,6 +1054,7 @@ const FIREFOX_STABLE_LINUX: [Candidate; 5] = [
         "/var/lib/flatpak/exports/bin/org.mozilla.firefox",
     ),
     candidate(CandidateKind::PathLookup, "firefox"),
+    candidate(CandidateKind::DesktopEntry, "firefox"),
 ];
 const FIREFOX_BETA_MACOS: [Candidate; 1] = [candidate(
     CandidateKind::KnownLocation,
@@ -1153,7 +1158,7 @@ const BRAVE_STABLE_WINDOWS: [Candidate; 3] = [
         "{PROGRAMFILES_X86}\\BraveSoftware\\Brave-Browser\\Application\\brave.exe",
     ),
 ];
-const BRAVE_STABLE_LINUX: [Candidate; 4] = [
+const BRAVE_STABLE_LINUX: [Candidate; 5] = [
     candidate(CandidateKind::KnownLocation, "/usr/bin/brave-browser"),
     candidate(
         CandidateKind::Flatpak,
@@ -1164,6 +1169,7 @@ const BRAVE_STABLE_LINUX: [Candidate; 4] = [
         "/var/lib/flatpak/exports/bin/com.brave.Browser",
     ),
     candidate(CandidateKind::PathLookup, "brave-browser"),
+    candidate(CandidateKind::DesktopEntry, "brave-browser"),
 ];
 const BRAVE_BETA_MACOS: [Candidate; 1] = [candidate(
     CandidateKind::KnownLocation,
@@ -1227,9 +1233,10 @@ const OPERA_STABLE_WINDOWS: [Candidate; 2] = [
         "{PROGRAMFILES}\\Opera\\launcher.exe",
     ),
 ];
-const OPERA_STABLE_LINUX: [Candidate; 2] = [
+const OPERA_STABLE_LINUX: [Candidate; 3] = [
     candidate(CandidateKind::KnownLocation, "/usr/bin/opera"),
     candidate(CandidateKind::PathLookup, "opera"),
+    candidate(CandidateKind::DesktopEntry, "opera"),
 ];
 const OPERA_BETA_MACOS: [Candidate; 1] = [candidate(
     CandidateKind::KnownLocation,
@@ -1294,10 +1301,11 @@ const VIVALDI_STABLE_WINDOWS: [Candidate; 3] = [
         "{PROGRAMFILES_X86}\\Vivaldi\\Application\\vivaldi.exe",
     ),
 ];
-const VIVALDI_STABLE_LINUX: [Candidate; 3] = [
+const VIVALDI_STABLE_LINUX: [Candidate; 4] = [
     candidate(CandidateKind::KnownLocation, "/usr/bin/vivaldi"),
     candidate(CandidateKind::KnownLocation, "/usr/bin/vivaldi-stable"),
     candidate(CandidateKind::PathLookup, "vivaldi"),
+    candidate(CandidateKind::DesktopEntry, "vivaldi"),
 ];
 const VIVALDI_SNAPSHOT_MACOS: [Candidate; 1] = [candidate(
     CandidateKind::KnownLocation,
@@ -1391,7 +1399,7 @@ const LIBREWOLF_STABLE_WINDOWS: [Candidate; 3] = [
         "{LOCALAPPDATA}\\LibreWolf\\librewolf.exe",
     ),
 ];
-const LIBREWOLF_STABLE_LINUX: [Candidate; 4] = [
+const LIBREWOLF_STABLE_LINUX: [Candidate; 5] = [
     candidate(CandidateKind::KnownLocation, "/usr/bin/librewolf"),
     candidate(
         CandidateKind::Flatpak,
@@ -1402,6 +1410,7 @@ const LIBREWOLF_STABLE_LINUX: [Candidate; 4] = [
         "/var/lib/flatpak/exports/bin/io.gitlab.librewolf-community",
     ),
     candidate(CandidateKind::PathLookup, "librewolf"),
+    candidate(CandidateKind::DesktopEntry, "librewolf"),
 ];
 const LIBREWOLF_CHANNELS: [ChannelDefinition; 1] = [channel(
     ReleaseChannel::Default,
@@ -1424,7 +1433,7 @@ const FLOORP_STABLE_WINDOWS: [Candidate; 2] = [
         "{LOCALAPPDATA}\\Floorp\\floorp.exe",
     ),
 ];
-const FLOORP_STABLE_LINUX: [Candidate; 4] = [
+const FLOORP_STABLE_LINUX: [Candidate; 5] = [
     candidate(CandidateKind::KnownLocation, "/usr/bin/floorp"),
     candidate(
         CandidateKind::Flatpak,
@@ -1435,6 +1444,7 @@ const FLOORP_STABLE_LINUX: [Candidate; 4] = [
         "/var/lib/flatpak/exports/bin/one.ablaze.floorp",
     ),
     candidate(CandidateKind::PathLookup, "floorp"),
+    candidate(CandidateKind::DesktopEntry, "floorp"),
 ];
 const FLOORP_CHANNELS: [ChannelDefinition; 1] = [channel(
     ReleaseChannel::Default,
@@ -1457,9 +1467,10 @@ const ZEN_STABLE_WINDOWS: [Candidate; 2] = [
         "{LOCALAPPDATA}\\Zen Browser\\zen.exe",
     ),
 ];
-const ZEN_STABLE_LINUX: [Candidate; 2] = [
+const ZEN_STABLE_LINUX: [Candidate; 3] = [
     candidate(CandidateKind::KnownLocation, "/usr/bin/zen-browser"),
     candidate(CandidateKind::PathLookup, "zen-browser"),
+    candidate(CandidateKind::DesktopEntry, "zen"),
 ];
 const ZEN_TWILIGHT_MACOS: [Candidate; 1] = [candidate(
     CandidateKind::KnownLocation,
@@ -1970,6 +1981,364 @@ mod tests {
 
         assert_eq!(location.path, PathBuf::from("/tmp/override-helium"));
         assert_eq!(location.source, ProbeSource::Override);
+    }
+
+    // Real, integrated-AppImage launchers (Exec rewritten to an absolute
+    // ~/Applications/*.AppImage by integrators like Gear Lever). The AppImage is
+    // not on PATH and not in /usr/bin, so only the desktop-entry probe resolves it.
+    const CHROME_DESKTOP: &str = r#"[Desktop Entry]
+Version=1.0
+Name=Google Chrome
+GenericName=Web Browser
+GenericName[de]=Webbrowser
+Comment=Access the Internet
+Exec=/home/tester/Applications/Google-Chrome-stable_x86_64.AppImage %U
+Terminal=false
+Icon=google-chrome
+Type=Application
+Categories=Network;WebBrowser;
+MimeType=text/html;text/xml;application/pdf;x-scheme-handler/http;x-scheme-handler/https;
+Actions=new-window;new-private-window;
+StartupNotify=true
+StartupWMClass=Google-chrome
+
+[Desktop Action new-window]
+Name=New Window
+Exec=/home/tester/Applications/Google-Chrome-stable_x86_64.AppImage
+
+[Desktop Action new-private-window]
+Name=New Incognito Window
+Exec=/home/tester/Applications/Google-Chrome-stable_x86_64.AppImage --incognito
+"#;
+
+    // ivan-hc / snap-derived layout: the launcher id is `chromium_chromium` and
+    // StartupWMClass is `chromium-browser` (neither equals the token "chromium");
+    // detection rides on the AppImage filename's first segment / the WM class.
+    const CHROMIUM_DESKTOP: &str = r#"[Desktop Entry]
+Version=1.0
+Name=Chromium Web Browser
+GenericName=Web Browser
+Exec=/home/tester/Applications/Chromium_x86_64.AppImage %U
+Terminal=false
+Icon=chromium
+Type=Application
+Categories=Network;WebBrowser;
+StartupNotify=true
+StartupWMClass=chromium-browser
+
+[Desktop Action new-window]
+Name=New Window
+Exec=/home/tester/Applications/Chromium_x86_64.AppImage
+"#;
+
+    fn appimage_install(desktop_path: &str, desktop: &str, appimage: &str) -> TestEnvironment {
+        TestEnvironment::new(Platform::Linux)
+            .with_var("HOME", "/home/tester")
+            .with_file(desktop_path, desktop)
+            .with_path(appimage)
+    }
+
+    #[test]
+    fn detects_chrome_appimage_from_desktop_entry() {
+        let environment = appimage_install(
+            "/home/tester/.local/share/applications/google-chrome.desktop",
+            CHROME_DESKTOP,
+            "/home/tester/Applications/Google-Chrome-stable_x86_64.AppImage",
+        );
+
+        let location =
+            locate_browser_in_environment(Browser::Chrome, ReleaseChannel::Stable, &environment)
+                .unwrap();
+
+        assert_eq!(
+            location.path,
+            PathBuf::from("/home/tester/Applications/Google-Chrome-stable_x86_64.AppImage")
+        );
+        assert_eq!(location.source, ProbeSource::AppImage);
+    }
+
+    #[test]
+    fn detects_chromium_appimage_from_snap_style_launcher() {
+        let environment = appimage_install(
+            "/home/tester/.local/share/applications/chromium_chromium.desktop",
+            CHROMIUM_DESKTOP,
+            "/home/tester/Applications/Chromium_x86_64.AppImage",
+        );
+
+        let location =
+            locate_browser_in_environment(Browser::Chromium, ReleaseChannel::Default, &environment)
+                .unwrap();
+
+        assert_eq!(
+            location.path,
+            PathBuf::from("/home/tester/Applications/Chromium_x86_64.AppImage")
+        );
+        assert_eq!(location.source, ProbeSource::AppImage);
+    }
+
+    #[test]
+    fn chrome_and_chromium_appimages_do_not_cross_match() {
+        // Both installed side by side: each browser must resolve its OWN AppImage.
+        // This is the dangerous collision (Chromium's internal binary is `chrome`).
+        let environment = TestEnvironment::new(Platform::Linux)
+            .with_var("HOME", "/home/tester")
+            .with_file(
+                "/home/tester/.local/share/applications/google-chrome.desktop",
+                CHROME_DESKTOP,
+            )
+            .with_file(
+                "/home/tester/.local/share/applications/chromium_chromium.desktop",
+                CHROMIUM_DESKTOP,
+            )
+            .with_path("/home/tester/Applications/Google-Chrome-stable_x86_64.AppImage")
+            .with_path("/home/tester/Applications/Chromium_x86_64.AppImage");
+
+        let chrome =
+            locate_browser_in_environment(Browser::Chrome, ReleaseChannel::Stable, &environment)
+                .unwrap();
+        let chromium =
+            locate_browser_in_environment(Browser::Chromium, ReleaseChannel::Default, &environment)
+                .unwrap();
+
+        assert_eq!(
+            chrome.path,
+            PathBuf::from("/home/tester/Applications/Google-Chrome-stable_x86_64.AppImage")
+        );
+        assert_eq!(
+            chromium.path,
+            PathBuf::from("/home/tester/Applications/Chromium_x86_64.AppImage")
+        );
+    }
+
+    #[test]
+    fn detects_edge_appimage_from_desktop_entry() {
+        let environment = appimage_install(
+            "/home/tester/.local/share/applications/microsoft-edge.desktop",
+            "[Desktop Entry]\n\
+             Version=1.0\n\
+             Name=Microsoft Edge\n\
+             GenericName=Web Browser\n\
+             Exec=/home/tester/Applications/Microsoft-Edge-stable_x86_64.AppImage %U\n\
+             Terminal=false\n\
+             Icon=microsoft-edge\n\
+             Type=Application\n\
+             Categories=Network;WebBrowser;\n\
+             StartupNotify=true\n\
+             StartupWMClass=Microsoft-edge\n",
+            "/home/tester/Applications/Microsoft-Edge-stable_x86_64.AppImage",
+        );
+
+        let location =
+            locate_browser_in_environment(Browser::Edge, ReleaseChannel::Stable, &environment)
+                .unwrap();
+
+        assert_eq!(
+            location.path,
+            PathBuf::from("/home/tester/Applications/Microsoft-Edge-stable_x86_64.AppImage")
+        );
+        assert_eq!(location.source, ProbeSource::AppImage);
+    }
+
+    #[test]
+    fn detects_firefox_appimage_from_desktop_entry() {
+        let environment = appimage_install(
+            "/home/tester/.local/share/applications/firefox.desktop",
+            "[Desktop Entry]\n\
+             Version=1.0\n\
+             Name=Firefox\n\
+             GenericName=Web Browser\n\
+             Exec=/home/tester/Applications/Firefox-123.0.x86_64.AppImage %u\n\
+             Terminal=false\n\
+             Icon=firefox\n\
+             Type=Application\n\
+             MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;\n\
+             Categories=Network;WebBrowser;\n\
+             StartupNotify=true\n\
+             StartupWMClass=Firefox\n",
+            "/home/tester/Applications/Firefox-123.0.x86_64.AppImage",
+        );
+
+        let location =
+            locate_browser_in_environment(Browser::Firefox, ReleaseChannel::Stable, &environment)
+                .unwrap();
+
+        assert_eq!(
+            location.path,
+            PathBuf::from("/home/tester/Applications/Firefox-123.0.x86_64.AppImage")
+        );
+        assert_eq!(location.source, ProbeSource::AppImage);
+    }
+
+    #[test]
+    fn detects_brave_appimage_from_desktop_entry() {
+        let environment = appimage_install(
+            "/home/tester/.local/share/applications/brave-browser.desktop",
+            "[Desktop Entry]\n\
+             Version=1.0\n\
+             Name=Brave Web Browser\n\
+             GenericName=Web Browser\n\
+             Exec=/home/tester/Applications/Brave-Browser_x86_64.AppImage %U\n\
+             Terminal=false\n\
+             Icon=brave-browser\n\
+             Type=Application\n\
+             Categories=Network;WebBrowser;\n\
+             StartupNotify=true\n\
+             StartupWMClass=brave-browser\n",
+            "/home/tester/Applications/Brave-Browser_x86_64.AppImage",
+        );
+
+        let location =
+            locate_browser_in_environment(Browser::Brave, ReleaseChannel::Stable, &environment)
+                .unwrap();
+
+        assert_eq!(
+            location.path,
+            PathBuf::from("/home/tester/Applications/Brave-Browser_x86_64.AppImage")
+        );
+        assert_eq!(location.source, ProbeSource::AppImage);
+    }
+
+    #[test]
+    fn detects_opera_appimage_from_desktop_entry() {
+        // Opera's real launcher id is `opera-stable` (not `opera`), so detection
+        // rides on StartupWMClass=Opera (Rule 3) and the AppImage filename, not
+        // the file stem.
+        let environment = appimage_install(
+            "/home/tester/.local/share/applications/opera-stable.desktop",
+            "[Desktop Entry]\n\
+             Version=1.0\n\
+             Name=Opera\n\
+             Exec=/home/tester/Applications/Opera-stable_x86_64.AppImage %U\n\
+             Terminal=false\n\
+             Icon=opera\n\
+             Type=Application\n\
+             Categories=Network;WebBrowser;\n\
+             StartupWMClass=Opera\n",
+            "/home/tester/Applications/Opera-stable_x86_64.AppImage",
+        );
+
+        let location =
+            locate_browser_in_environment(Browser::Opera, ReleaseChannel::Stable, &environment)
+                .unwrap();
+
+        assert_eq!(
+            location.path,
+            PathBuf::from("/home/tester/Applications/Opera-stable_x86_64.AppImage")
+        );
+        assert_eq!(location.source, ProbeSource::AppImage);
+    }
+
+    #[test]
+    fn detects_vivaldi_appimage_via_binary_segment() {
+        // Vivaldi's launcher id and WM class are `vivaldi-stable` (neither equals
+        // "vivaldi"); the match comes from the AppImage filename's first segment.
+        let environment = appimage_install(
+            "/home/tester/.local/share/applications/vivaldi-stable.desktop",
+            "[Desktop Entry]\n\
+             Version=1.0\n\
+             Name=Vivaldi\n\
+             Exec=/home/tester/Applications/Vivaldi-stable_x86_64.AppImage %U\n\
+             Terminal=false\n\
+             Icon=vivaldi\n\
+             Type=Application\n\
+             Categories=Network;WebBrowser;\n\
+             StartupWMClass=Vivaldi-stable\n",
+            "/home/tester/Applications/Vivaldi-stable_x86_64.AppImage",
+        );
+
+        let location =
+            locate_browser_in_environment(Browser::Vivaldi, ReleaseChannel::Stable, &environment)
+                .unwrap();
+
+        assert_eq!(
+            location.path,
+            PathBuf::from("/home/tester/Applications/Vivaldi-stable_x86_64.AppImage")
+        );
+        assert_eq!(location.source, ProbeSource::AppImage);
+    }
+
+    #[test]
+    fn detects_librewolf_appimage_from_desktop_entry() {
+        let environment = appimage_install(
+            "/home/tester/.local/share/applications/librewolf.desktop",
+            "[Desktop Entry]\n\
+             Version=1.0\n\
+             Name=LibreWolf\n\
+             Exec=/home/tester/Applications/LibreWolf.x86_64.AppImage %u\n\
+             Terminal=false\n\
+             Icon=librewolf\n\
+             Type=Application\n\
+             Categories=Network;WebBrowser;\n\
+             StartupWMClass=librewolf\n",
+            "/home/tester/Applications/LibreWolf.x86_64.AppImage",
+        );
+
+        let location = locate_browser_in_environment(
+            Browser::LibreWolf,
+            ReleaseChannel::Default,
+            &environment,
+        )
+        .unwrap();
+
+        assert_eq!(
+            location.path,
+            PathBuf::from("/home/tester/Applications/LibreWolf.x86_64.AppImage")
+        );
+        assert_eq!(location.source, ProbeSource::AppImage);
+    }
+
+    #[test]
+    fn detects_floorp_appimage_from_desktop_entry() {
+        let environment = appimage_install(
+            "/home/tester/.local/share/applications/floorp.desktop",
+            "[Desktop Entry]\n\
+             Version=1.0\n\
+             Name=Floorp\n\
+             Exec=/home/tester/Applications/Floorp-x86_64.AppImage %u\n\
+             Terminal=false\n\
+             Icon=floorp\n\
+             Type=Application\n\
+             Categories=Network;WebBrowser;\n\
+             StartupWMClass=floorp\n",
+            "/home/tester/Applications/Floorp-x86_64.AppImage",
+        );
+
+        let location =
+            locate_browser_in_environment(Browser::Floorp, ReleaseChannel::Default, &environment)
+                .unwrap();
+
+        assert_eq!(
+            location.path,
+            PathBuf::from("/home/tester/Applications/Floorp-x86_64.AppImage")
+        );
+        assert_eq!(location.source, ProbeSource::AppImage);
+    }
+
+    #[test]
+    fn detects_zen_appimage_from_desktop_entry() {
+        let environment = appimage_install(
+            "/home/tester/.local/share/applications/zen.desktop",
+            "[Desktop Entry]\n\
+             Version=1.0\n\
+             Name=Zen Browser\n\
+             Exec=/home/tester/Applications/zen-x86_64.AppImage %u\n\
+             Terminal=false\n\
+             Icon=zen\n\
+             Type=Application\n\
+             Categories=Network;WebBrowser;\n\
+             StartupWMClass=zen\n",
+            "/home/tester/Applications/zen-x86_64.AppImage",
+        );
+
+        let location =
+            locate_browser_in_environment(Browser::Zen, ReleaseChannel::Stable, &environment)
+                .unwrap();
+
+        assert_eq!(
+            location.path,
+            PathBuf::from("/home/tester/Applications/zen-x86_64.AppImage")
+        );
+        assert_eq!(location.source, ProbeSource::AppImage);
     }
 
     #[test]
