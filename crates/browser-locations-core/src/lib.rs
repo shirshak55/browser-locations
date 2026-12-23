@@ -1359,14 +1359,18 @@ const HELIUM_STABLE_MACOS: [Candidate; 1] = [candidate(
     CandidateKind::KnownLocation,
     "/Applications/Helium.app/Contents/MacOS/Helium",
 )];
-const HELIUM_STABLE_WINDOWS: [Candidate; 2] = [
+const HELIUM_STABLE_WINDOWS: [Candidate; 3] = [
     candidate(
         CandidateKind::KnownLocation,
-        "{LOCALAPPDATA}\\Helium\\Helium.exe",
+        "{PROGRAMFILES}\\imput\\Helium\\Application\\chrome.exe",
     ),
     candidate(
         CandidateKind::KnownLocation,
-        "{PROGRAMFILES}\\Helium\\Helium.exe",
+        "{LOCALAPPDATA}\\imput\\Helium\\Application\\chrome.exe",
+    ),
+    candidate(
+        CandidateKind::KnownLocation,
+        "{USERPROFILE}\\scoop\\apps\\helium\\current\\chrome.exe",
     ),
 ];
 const HELIUM_STABLE_LINUX: [Candidate; 3] = [
